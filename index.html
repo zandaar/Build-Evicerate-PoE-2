@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Eviscerate & Infernal Step Amazon — Guide & Planificateur PoE 2 (1.0.1)</title>
+<style>
+  :root {
+    --bg-0: #090c12;
+    --bg-1: #111622;
+    --bg-2: #182032;
+    --bg-3: #202b42;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text-1: #f1f5f9;
+    --text-2: #94a3b8;
+    --text-3: #64748b;
+    --gold: #e5b869;
+    --gold-dim: rgba(229, 184, 105, 0.14);
+    --cyan: #38bdf8;
+    --cyan-dim: rgba(56, 189, 248, 0.13);
+    --ember: #f97316;
+    --ember-dim: rgba(249, 115, 22, 0.14);
+    --green: #22c55e;
+    --green-dim: rgba(34, 197, 94, 0.14);
+    --red: #ef4444;
+    --red-dim: rgba(239, 68, 68, 0.14);
+    --purple: #a855f7;
+    --purple-dim: rgba(168, 85, 247, 0.14);
+    --radius: 12px;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.08), transparent 40%),
+                radial-gradient(circle at 85% 5%, rgba(249, 115, 22, 0.08), transparent 40%),
+                var(--bg-0);
+    color: var(--text-1);
+    line-height: 1.55;
+    min-height: 100vh;
+    padding-bottom: 64px;
+  }
+
+  .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  /* TOP NAV */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(9, 12, 18, 0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--ember), var(--cyan));
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 16px;
+    color: #090c12;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+  }
+  .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand .sub { font-size: 12px; color: var(--text-2); }
+
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-tab {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-2);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .nav-tab:hover { color: var(--text-1); background: rgba(255,255,255,0.04); }
+  .nav-tab.active {
+    background: var(--bg-2);
+    border-color: var(--border-strong);
+    color: var(--gold);
+  }
+
+  .variant-switch {
+    display: flex;
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px;
+    gap: 4px;
+  }
+  .variant-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-2);
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .variant-btn.active-oro { background: var(--ember-dim); color: var(--ember); }
+  .variant-btn.active-gt { background: var(--green-dim); color: var(--green); }
+
+  /* CONTAINER */
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 20px 0;
+  }
+
+  /* HERO KPI BAR */
+  .hero-card {
+    background: linear-gradient(135deg, rgba(24, 32, 50, 0.92), rgba(17, 22, 34, 0.96));
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .pill-gold { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(229,184,105,0.3); }
+  .pill-cyan { background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(56,189,248,0.3); }
+  .pill-ember { background: var(--ember-dim); color: var(--ember); border: 1px solid rgba(249,115,22,0.3); }
+  .pill-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+  .pill-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+  .pill-purple { background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(168,85,247,0.3); }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+  }
+  .kpi {
+    background: rgba(9, 12, 18, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi-label { font-size: 11px; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 20px; font-weight: 800; margin-top: 2px; }
+  .kpi-sub { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+
+  /* TAB PANELS */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CARDS & SECTIONS */
+  .card {
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 980px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  /* ADVISOR PANEL */
+  .advisor-controls {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 860px) { .advisor-controls { grid-template-columns: 1fr; } }
+
+  .slider-box {
+    background: var(--bg-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .div-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-0);
+    border: 1px solid rgba(229,184,105,0.4);
+    border-radius: 8px;
+    padding: 6px 12px;
+  }
+  .div-input-wrap input {
+    width: 72px;
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: 800;
+    outline: none;
+    text-align: right;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--gold);
+    cursor: pointer;
+    height: 7px;
+  }
+  .preset-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .preset-btn {
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .preset-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  .focus-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .focus-btn {
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.15s;
+  }
+  .focus-btn.active {
+    background: var(--cyan-dim);
+    border-color: var(--cyan);
+    color: var(--text-1);
+  }
+  .focus-btn small { display: block; font-size: 11px; color: var(--text-3); margin-top: 2px; font-weight: 400; }
+  .focus-btn.active small { color: var(--cyan); }
+
+  /* VERDICT BANNER */
+  .verdict-box {
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-strong);
+  }
+  .verdict-buy {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.14), rgba(17, 22, 34, 0.95));
+    border-color: rgba(34, 197, 94, 0.45);
+  }
+  .verdict-save {
+    background: linear-gradient(135deg, rgba(229, 184, 105, 0.15), rgba(17, 22, 34, 0.95));
+    border-color: rgba(229, 184, 105, 0.5);
+  }
+  .verdict-done {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(17, 22, 34, 0.95));
+    border-color: rgba(168, 85, 247, 0.5);
+  }
+  .verdict-headline {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 6px 0 8px;
+  }
+  .verdict-basket {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .basket-item {
+    background: rgba(9, 12, 18, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-3);
+    border-bottom: 1px solid var(--border-strong);
+  }
+  td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  tr.row-owned td { opacity: 0.52; }
+
+  /* BUTTONS & LINKS */
+  .btn-trade {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    background: rgba(229, 184, 105, 0.14);
+    color: var(--gold);
+    border: 1px solid rgba(229, 184, 105, 0.35);
+    transition: 0.15s;
+    white-space: nowrap;
+  }
+  .btn-trade:hover {
+    background: rgba(229, 184, 105, 0.25);
+    transform: translateY(-1px);
+  }
+  .btn-trade-alt {
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--cyan);
+    border-color: rgba(56, 189, 248, 0.35);
+  }
+  .btn-trade-alt:hover { background: rgba(56, 189, 248, 0.22); }
+  .btn-ghost {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-ghost:hover { color: var(--text-1); border-color: var(--border-strong); }
+
+  /* TIER TABS */
+  .tier-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .tier-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tier-btn {
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .tier-btn.active {
+    background: var(--bg-2);
+    border-color: var(--gold);
+    color: var(--gold);
+    box-shadow: 0 0 0 1px rgba(229,184,105,0.25);
+  }
+
+  /* GEAR CARDS */
+  .gear-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 460px) { .gear-grid { grid-template-columns: 1fr; } }
+
+  .gear-card {
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.16s;
+  }
+  .gear-card:hover { border-color: var(--border-strong); }
+  .gear-card.gear-owned { border-color: rgba(34, 197, 94, 0.45); background: linear-gradient(180deg, rgba(34,197,94,0.05), var(--bg-1)); }
+  .gear-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .slot-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-3); font-weight: 700; }
+  .item-name-unique { color: var(--ember); font-weight: 800; font-size: 15px; }
+  .item-name-rare { color: var(--gold); font-weight: 800; font-size: 15px; }
+  .item-base { font-size: 12px; color: var(--text-2); }
+
+  /* STAT WEIGHT BARS */
+  .weight-list { display: flex; flex-direction: column; gap: 7px; }
+  .weight-row { display: flex; flex-direction: column; gap: 3px; }
+  .weight-top { display: flex; justify-content: space-between; font-size: 12px; }
+  .weight-track {
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .weight-fill { height: 100%; border-radius: 999px; }
+
+  .rune-line {
+    background: rgba(9, 12, 18, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .gear-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* GEMS */
+  .gem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 14px;
+  }
+  .gem-card {
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 16px;
+  }
+  .gem-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .gem-list { display: flex; flex-direction: column; gap: 6px; }
+  .gem-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    padding: 5px 8px;
+    border-radius: 7px;
+    background: rgba(255,255,255,0.025);
+  }
+  .gem-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 7px;
+    flex-shrink: 0;
+  }
+  .dot-g { background: #22c55e; box-shadow: 0 0 8px rgba(34,197,94,0.6); }
+  .dot-r { background: #ef4444; box-shadow: 0 0 8px rgba(239,68,68,0.6); }
+  .dot-b { background: #38bdf8; box-shadow: 0 0 8px rgba(56,189,248,0.6); }
+  .dot-w { background: #e2e8f0; }
+
+  .set-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    letter-spacing: 0.04em;
+  }
+  .set-1 { background: var(--ember-dim); color: var(--ember); border: 1px solid rgba(249,115,22,0.4); }
+  .set-2 { background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(56,189,248,0.4); }
+  .set-both { background: rgba(148,163,184,0.14); color: var(--text-2); border: 1px solid var(--border-strong); }
+
+  /* CHECKLISTS */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: rgba(9, 12, 18, 0.45);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .check-item input[type="checkbox"] {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+
+  .callout {
+    border-radius: 10px;
+    padding: 13px 15px;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .callout-warn { background: var(--red-dim); border-color: rgba(239,68,68,0.35); }
+  .callout-tip { background: var(--cyan-dim); border-color: rgba(56,189,248,0.35); }
+  .callout-gold { background: var(--gold-dim); border-color: rgba(229,184,105,0.35); }
+
+  .spent-input {
+    width: 64px;
+    background: var(--bg-0);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    border-radius: 6px;
+    padding: 4px 6px;
+    font-size: 12px;
+    text-align: right;
+  }
+
+  footer {
+    max-width: 1320px;
+    margin: 40px auto 0;
+    padding: 18px 20px 0;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-3);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>
+<script type="text/javascript" nonce="b3b3a758a2de4fa6b413b757058" src="//local.adguard.org?ts=1798815477556&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAxMDViOGQ2MzcyZmE2NWIwMDAwNjY0MDU4M2Y3NjUxZDA0YTQ3NmQzN2UzN2VhMDISCxIHEOGnsuDDEBgB%26filename%3Dindex.html%26opi%3D103135050&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="b3b3a758a2de4fa6b413b757058" src="//local.adguard.org?ts=1798815477556&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.l7RrYPyV5pE7HfeE44njag&amp;type=user-script"></script></head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">EA</div>
+      <div>
+        <h1>Eviscerate & Infernal Step Amazon</h1>
+        <div class="sub">PoE 2 — Patch 1.0.1 Conquerors of Wraeclast • Planificateur & Trade</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="advisor">🎯 Conseiller Budget</button>
+      <button class="nav-tab" data-tab="gear">🛡️ Stuff & Liens Trade</button>
+      <button class="nav-tab" data-tab="gems">💎 Gemmes & Sets</button>
+      <button class="nav-tab" data-tab="transition">🧭 Transition & Caps</button>
+    </nav>
+
+    <div class="variant-switch" title="Choisis ta configuration Weapon Set I">
+      <button class="variant-btn active-oro" id="btnVarOro">🔥 Set I : Oro's</button>
+      <button class="variant-btn" id="btnVarGt">⚔️ Set I : 2× Greentusk</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO BENCHMARKS -->
+  <section class="hero-card">
+    <div class="hero-top">
+      <div>
+        <div class="pill-row">
+          <span class="pill pill-gold">Huntress → Amazon</span>
+          <span class="pill pill-cyan">Set II : Agnar Cold + Sacred Flame</span>
+          <span class="pill pill-ember" id="heroVariantPill">Set I : Oro's Sacrifice (Infernal Step)</span>
+          <span class="pill pill-green">Liens API Trade 1.0.1 vérifiés</span>
+        </div>
+        <div style="font-size:13px;color:var(--text-2);max-width:780px;">
+          Build basé sur l'architecture <strong>Critical Strike + Stalking Panther + The Bringer of Rain</strong> (épée 2M à une main sans pénalité d'attributs Giant's Blood). Données vérifiées sous <strong>SolveDExile</strong> en config réaliste (sans Endurance Charges fictives) et prix constatés au 1er janvier 2027 (1 Div ≈ 330–355 Ex).
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button class="btn-ghost" id="btnResetState">↺ Réinitialiser ma progression</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Eviscerate DPS (Starter 15–20D)</div>
+        <div class="kpi-val mono" style="color:var(--cyan)">5,74M</div>
+        <div class="kpi-sub">Burst moyen : 6,73M • 44% Crit / 440% Multi</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" id="kpiSet1Label">Infernal Step DPS (Oro's basique)</div>
+        <div class="kpi-val mono" style="color:var(--ember)" id="kpiSet1Val">339k</div>
+        <div class="kpi-sub" id="kpiSet1Sub">315k burst • Clear T15 fluide sans Rakiata</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Survie Cible (v2 corrigée)</div>
+        <div class="kpi-val mono" style="color:var(--green)">2 275+ PV</div>
+        <div class="kpi-sub">~48–50% Deflect • ~67% Evade • 335 PV/s Leech</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Résistances & Attributs</div>
+        <div class="kpi-val mono" style="color:var(--gold)">75 / 75 / 75 / 75</div>
+        <div class="kpi-sub">Plancher : 103 FOR • 101 DEX • 57 INT</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Ta progression cochée</div>
+        <div class="kpi-val mono" id="kpiOwnedCount" style="color:var(--purple)">0 / 14</div>
+        <div class="kpi-sub" id="kpiSpentSummary">Dépensé suivi : 0 Div</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TAB 1 : CONSEILLER D'INVESTISSEMENT DYNAMIQUE
+       ========================================================= -->
+  <section class="tab-panel active" id="tab-advisor">
+    <div class="advisor-controls">
+      <div class="slider-box">
+        <div class="slider-header">
+          <div>
+            <div style="font-size:14px;font-weight:700;">💰 Combien de Divines as-tu en poche ?</div>
+            <div style="font-size:12px;color:var(--text-2);">Déplace le curseur pour savoir s'il faut acheter maintenant ou économiser pour un vrai palier.</div>
+          </div>
+          <div class="div-input-wrap">
+            <input type="number" id="divInput" min="0" max="250" step="1" value="20" class="mono" />
+            <span style="font-size:13px;font-weight:700;color:var(--gold);">Div</span>
+          </div>
+        </div>
+        <input type="range" id="divSlider" min="0" max="160" step="1" value="20" />
+        <div class="preset-row">
+          <button class="preset-btn" data-div="5">5 Div</button>
+          <button class="preset-btn" data-div="10">10 Div</button>
+          <button class="preset-btn" data-div="18">18 Div (Transition)</button>
+          <button class="preset-btn" data-div="28">28 Div</button>
+          <button class="preset-btn" data-div="40">40 Div</button>
+          <button class="preset-btn" data-div="50">50 Div</button>
+          <button class="preset-btn" data-div="100">100 Div</button>
+        </div>
+      </div>
+
+      <div class="slider-box">
+        <div style="font-size:14px;font-weight:700;">🎛️ Ta priorité actuelle</div>
+        <div style="font-size:12px;color:var(--text-2);">Adapte le calcul du ROI (Impact / Divine) à ton ressenti en map.</div>
+        <div class="focus-grid">
+          <button class="focus-btn active" data-focus="balanced">⚖️ Équilibré (ROI)<small>Meilleur gain global / Div</small></button>
+          <button class="focus-btn" data-focus="clear">🔥 Clear / Mapping<small>Booste Infernal Step & vitesse</small></button>
+          <button class="focus-btn" data-focus="boss">💀 Bossing / DPS<small>Maximise le burst Eviscerate</small></button>
+          <button class="focus-btn" data-focus="ehp">🛡️ Survie / Confort<small>PV, Deflect, Mana & Leech</small></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DYNAMIC VERDICT -->
+    <div id="verdictContainer"></div>
+
+    <!-- UPGRADE ROADMAP TABLE -->
+    <div class="card">
+      <div class="card-title">
+        <span>📈 Feuille de route des upgrades (coche ce que tu possèdes déjà)</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-ghost" id="btnMarkStarterOwned">✓ Cocher tout le socle Starter (15–20D)</button>
+          <button class="btn-ghost" id="btnUncheckAllUpgrades">Tout décocher</button>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-2);margin-bottom:14px;">
+        Astuce : si tu viens déjà de monter le build Starter à 15–20 Div, clique sur <strong>« Cocher tout le socle Starter »</strong> puis bouge le curseur de Divines (10, 20, 50 Div…) pour simuler tes prochains achats !
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:42px;">Fait</th>
+              <th>Upgrade / Palier</th>
+              <th>Phase</th>
+              <th>Coût estimé</th>
+              <th>Gain DPS / Clear / Survie</th>
+              <th>ROI</th>
+              <th>Statut</th>
+              <th>Trade 1.0.1</th>
+            </tr>
+          </thead>
+          <tbody id="upgradeTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TAB 2 : ÉQUIPEMENT, POIDS DES STATS & TRADE 1.0.1
+       ========================================================= -->
+  <section class="tab-panel" id="tab-gear">
+    <div class="tier-bar">
+      <div class="tier-tabs">
+        <button class="tier-btn active" data-tier="starter">🥉 Palier 1 : Starter (15–20 Div)</button>
+        <button class="tier-btn" data-tier="mid">🥈 Palier 2 : Mid-Budget (35–65 Div)</button>
+        <button class="tier-btn" data-tier="endgame">🥇 Palier 3 : Endgame (100–200+ Div)</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span class="pill pill-gold" id="tierBudgetPill">Budget cible : ~15–20 Div</span>
+        <span class="pill pill-green" id="tierSpentPill">Suivi dépensé : 0 Div</span>
+      </div>
+    </div>
+
+    <div class="callout callout-tip" id="tierOrderNote"></div>
+
+    <div class="gear-grid" id="gearGrid"></div>
+  </section>
+
+  <!-- =========================================================
+       TAB 3 : GEMMES, LIENS & VERROUILLAGE DES WEAPON SETS
+       ========================================================= -->
+  <section class="tab-panel" id="tab-gems">
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div class="card">
+        <div class="card-title">⚡ Budget Spirit exact (vérifié SolveDExile)</div>
+        <div style="font-size:13px;color:var(--text-2);margin-bottom:12px;">
+          Verrouille <strong>Overwhelming Presence</strong> sur le <strong>Weapon Set II uniquement</strong> (grâce au Spirit bonus de <em>Sacred Flame</em>). Si tu l'actives sur les deux sets, tu manqueras de Spirit sur le Set I.
+        </div>
+        <div class="weight-list">
+          <div class="weight-row">
+            <div class="weight-top"><span><strong>Weapon Set I</strong> (Wind Dancer 30 + Berserk 30 + Charge Reg 30 + Precision I 10)</span><span class="mono" style="color:var(--ember)">100 / 100 Spirit</span></div>
+            <div class="weight-track"><div class="weight-fill" style="width:100%;background:var(--ember)"></div></div>
+          </div>
+          <div class="weight-row" style="margin-top:6px;">
+            <div class="weight-top"><span><strong>Weapon Set II</strong> (Set I + Overwhelming Presence 30 + Precision II 20 via Sacred Flame)</span><span class="mono" style="color:var(--cyan)">150 / 150+ Spirit</span></div>
+            <div class="weight-track"><div class="weight-fill" style="width:100%;background:var(--cyan)"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔄 Rotation Mapping & Bossing</div>
+        <div id="rotationBox" style="font-size:13px;color:var(--text-2);display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+
+    <div class="gem-grid" id="gemGrid"></div>
+  </section>
+
+  <!-- =========================================================
+       TAB 4 : TRANSITION RITUALISTE -> AMAZONE & CAPS
+       ========================================================= -->
+  <section class="tab-panel" id="tab-transition">
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div class="card">
+        <div class="card-title">🔁 Transition Ritualiste → Amazone (sans reroll)</div>
+        <label class="check-item"><input type="checkbox" class="trans-check" data-key="t1" /><span><strong>1. Retirer toutes les gemmes liées à Ritualiste</strong> avant de respec (évite les gemmes coincées dans le menu des skills).</span></label>
+        <label class="check-item"><input type="checkbox" class="trans-check" data-key="t2" /><span><strong>2. Prévoir ~220 000–250 000 Gold</strong> pour rembourser les 8 points d'ascendance (coût = 5× un passif normal par point) + respec de l'arbre.</span></label>
+        <label class="check-item"><input type="checkbox" class="trans-check" data-key="t3" /><span><strong>3. Équiper le stuff Starter et lancer un Trial</strong> (Djinn Barya 4 étages ou Ultimatum correspondant à tes points) — ou prendre un carry rapide.</span></label>
+        <label class="check-item"><input type="checkbox" class="trans-check" data-key="t4" /><span><strong>4. Parler à Balbala / Trialmaster devant l'Autel</strong>, rembourser 100% des points Ritualiste, puis cliquer sur l'Autel et choisir <strong>Amazone</strong>.</span></label>
+        <label class="check-item"><input type="checkbox" class="trans-check" data-key="t5" /><span><strong>5. Verrouiller les Weapon Sets (`G` → flèche `▶`)</strong> : <em>Eviscerate</em> + <em>Overwhelming Presence</em> en Set II ; <em>Infernal Step</em> ou <em>Engage</em> en Set I.</span></label>
+      </div>
+
+      <div class="card">
+        <div class="card-title">👑 Ordre d'Ascendance Amazone & Attributs</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;font-size:13px;">
+          <div class="rune-line"><strong style="color:var(--gold)">1. Critical Strike</strong> — Convertit 25% de ta Chance to Hit au-delà de 100% en Crit plat (cœur du build, vise 118% uncapped).</div>
+          <div class="rune-line"><strong style="color:var(--cyan)">2. Stalking Panther</strong> — Double l'Évasion de <em>Bringer of Rain</em>, Gants et Bottes (compense l'absence de plastron).</div>
+          <div class="rune-line"><strong style="color:var(--ember)">3. Predatory Instinct</strong> — Révèle <em>Open Weakness</em> sur Rares/Uniques (+25% more damage).</div>
+          <div class="rune-line"><strong style="color:var(--green)">4. In for the Kill</strong> — +20% vitesse de déplacement et +40% Skill Speed face aux Rares/Uniques.</div>
+        </div>
+        <div class="callout callout-gold" style="margin-bottom:0;">
+          <strong>Planchers d'attributs vérifiés (XML v2) :</strong><br/>
+          • <strong>FOR :</strong> min <strong>103</strong> (v2 : 114) — <em>Agnar + Supports rouges</em><br/>
+          • <strong>DEX :</strong> min <strong>101</strong> (v2 : 102) — <em>Convertir 3 nœuds FOR → DEX sur l'arbre !</em><br/>
+          • <strong>INT :</strong> min <strong>57</strong> (v2 : 62) — <em>Sacred Flame + Supports bleus</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Les 5 pièges à éviter absolument (vérifiés 1.0.1)</div>
+      <div class="grid-2">
+        <div class="callout callout-warn">
+          <strong>1. Les 4 variantes d'Agnar Runemastered</strong><br/>
+          Toutes portent le même nom (<em>Runemastered Vampiric Longsword</em>). Seule la variante <strong>Cold (91–152 base Cold, 7,5% base Crit → 13–15% affiché)</strong> fait fonctionner le build. Nos liens Trade filtrent automatiquement <code>Crit ≥ 13%</code> et <code>Added Cold per Level</code>. Ne Runeforge pas toi-même (1 chance sur 4).
+        </div>
+        <div class="callout callout-warn">
+          <strong>2. Le piège du Mana Leech physique</strong><br/>
+          <em>Agnar</em> rend le <strong>Life Leech</strong> compatible avec le Froid, mais <strong>PAS le Mana Leech</strong> ! N'achète jamais de mod « Physical Attack Damage Leeched as Mana ». Avant <em>Atalui's Bloodletting</em> (~38 Div), gère le mana avec <strong>Mana on Kill</strong> (anneau) en map + <strong>Freezing Mark (Mark of Siphoning II)</strong> + <strong>Mana Flask Low Mana</strong> sur boss.
+        </div>
+        <div class="callout callout-warn">
+          <strong>3. Le piège « PoB Bait » (zéro PV sur les rares)</strong><br/>
+          Les profils vitrine <em>poe.ninja</em> à 2× <em>Grip of Kulemak</em> et 0 PV sur les rares se font one-shot en contenu juiced. Garde <strong>4× Greater Body Rune (+300 PV)</strong> dans <em>Bringer of Rain</em>, <strong>+70–95 PV</strong> sur chaque rare et <strong>Deflection (21–23% of Evasion)</strong> sur les bottes.
+        </div>
+        <div class="callout callout-warn">
+          <strong>4. Le drain de PV de Berserk & le bon Heart of the Well</strong><br/>
+          À 30 Rage, <em>Berserk</em> draine ~63 PV/s : vise un <em>Bringer of Rain</em> proche de <strong>55–60 Life Regen</strong> pour ne pas perdre de vie hors combat. Et sur un <em>Heart of the Well</em> 2/3 mods, sacrifie toujours le <strong>Crit Multi</strong> (déjà à ~440%+) et garde en priorité <strong>Extra Fire + Mana Cost Efficiency</strong>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Eviscerate & Infernal Step Amazon — PoE 2 v1.0.1 (Conquerors of Wraeclast)</span>
+  <span>Liens Trade générés depuis les IDs API 1.0.1 officiels • Sauvegarde locale automatique (localStorage)</span>
+</footer>
+
+<script>
+const TRADE = {"agnar_starter": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22name%22%3A%22Agnar%22%2C%22type%22%3A%22Runemastered%20Vampiric%20Longsword%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_1893592604%22%7D%5D%7D%5D%2C%22filters%22%3A%7B%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22crit%22%3A%7B%22min%22%3A13%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "agnar_endgame": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22name%22%3A%22Agnar%22%2C%22type%22%3A%22Runemastered%20Vampiric%20Longsword%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_1893592604%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22explicit.stat_2694482655%22%2C%22value%22%3A%7B%22min%22%3A16%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22crit%22%3A%7B%22min%22%3A14.3%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "sacred_flame_starter": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22name%22%3A%22Sacred%20Flame%22%2C%22type%22%3A%22Shrine%20Sceptre%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_3015669065%22%2C%22value%22%3A%7B%22min%22%3A45%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "sacred_flame_endgame": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22name%22%3A%22Sacred%20Flame%22%2C%22type%22%3A%22Shrine%20Sceptre%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_3015669065%22%2C%22value%22%3A%7B%22min%22%3A55%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "oros_basic": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22name%22%3A%22Oro%27s%20Sacrifice%22%2C%22type%22%3A%22Twilight%20Longsword%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "oros_endgame": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22name%22%3A%22Oro%27s%20Sacrifice%22%2C%22type%22%3A%22Twilight%20Longsword%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_3197803470%22%2C%22value%22%3A%7B%22min%22%3A13%7D%7D%2C%7B%22id%22%3A%22explicit.stat_1572579203%22%2C%22value%22%3A%7B%22max%22%3A0.9%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "greentusk": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22name%22%3A%22Greentusk%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "bringer_starter": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22name%22%3A%22The%20Bringer%20of%20Rain%22%2C%22type%22%3A%22Decorated%20Helm%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2451402625%22%2C%22value%22%3A%7B%22min%22%3A720%7D%7D%2C%7B%22id%22%3A%22explicit.stat_803737631%22%2C%22value%22%3A%7B%22min%22%3A250%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3325883026%22%2C%22value%22%3A%7B%22min%22%3A45%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22total_augment_sockets%22%3A%7B%22min%22%3A4%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "bringer_endgame": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22name%22%3A%22The%20Bringer%20of%20Rain%22%2C%22type%22%3A%22Decorated%20Helm%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2451402625%22%2C%22value%22%3A%7B%22min%22%3A800%7D%7D%2C%7B%22id%22%3A%22explicit.stat_803737631%22%2C%22value%22%3A%7B%22min%22%3A280%7D%7D%2C%7B%22id%22%3A%22explicit.stat_587431675%22%2C%22value%22%3A%7B%22min%22%3A110%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22total_augment_sockets%22%3A%7B%22min%22%3A4%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "gloves_starter": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_life%22%2C%22value%22%3A%7B%22min%22%3A60%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.gloves%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22ev%22%3A%7B%22min%22%3A350%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "gloves_mid": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_life%22%2C%22value%22%3A%7B%22min%22%3A70%7D%7D%5D%7D%2C%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_1573130764%22%7D%2C%7B%22id%22%3A%22explicit.stat_4067062424%22%7D%2C%7B%22id%22%3A%22explicit.stat_681332047%22%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.gloves%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22ev%22%3A%7B%22min%22%3A550%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "boots_starter": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_increased_movement_speed%22%2C%22value%22%3A%7B%22min%22%3A30%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_life%22%2C%22value%22%3A%7B%22min%22%3A65%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3033371881%22%2C%22value%22%3A%7B%22min%22%3A18%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.boots%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22ev%22%3A%7B%22min%22%3A350%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "boots_mid": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_increased_movement_speed%22%2C%22value%22%3A%7B%22min%22%3A30%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3033371881%22%2C%22value%22%3A%7B%22min%22%3A21%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_chaos_resistance%22%2C%22value%22%3A%7B%22min%22%3A18%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_life%22%2C%22value%22%3A%7B%22min%22%3A65%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.boots%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22ev%22%3A%7B%22min%22%3A550%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "amulet_starter": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%2C%7B%22id%22%3A%22explicit.stat_803737631%22%2C%22value%22%3A%7B%22min%22%3A250%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_life%22%2C%22value%22%3A%7B%22min%22%3A60%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22accessory.amulet%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%2C%22misc_filters%22%3A%7B%22filters%22%3A%7B%22corrupted%22%3A%7B%22option%22%3A%22false%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "amulet_anointed": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%2C%7B%22id%22%3A%22explicit.stat_803737631%22%2C%22value%22%3A%7B%22min%22%3A250%7D%7D%2C%7B%22id%22%3A%22enchant.stat_2954116742%7C10048%22%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22accessory.amulet%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "amulet_mid": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_9187492%22%2C%22value%22%3A%7B%22min%22%3A3%7D%7D%2C%7B%22id%22%3A%22explicit.stat_803737631%22%2C%22value%22%3A%7B%22min%22%3A300%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22accessory.amulet%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%2C%22misc_filters%22%3A%7B%22filters%22%3A%7B%22corrupted%22%3A%7B%22option%22%3A%22false%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "ring_mana_kill": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_total_life%22%2C%22value%22%3A%7B%22min%22%3A65%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_elemental_resistance%22%2C%22value%22%3A%7B%22min%22%3A70%7D%7D%2C%7B%22id%22%3A%22explicit.stat_1368271171%22%2C%22value%22%3A%7B%22min%22%3A15%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22accessory.ring%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "ring_res_chaos": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_total_life%22%2C%22value%22%3A%7B%22min%22%3A65%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_elemental_resistance%22%2C%22value%22%3A%7B%22min%22%3A75%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_chaos_resistance%22%2C%22value%22%3A%7B%22min%22%3A18%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22accessory.ring%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "belt_starter": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_total_life%22%2C%22value%22%3A%7B%22min%22%3A80%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_elemental_resistance%22%2C%22value%22%3A%7B%22min%22%3A60%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_chaos_resistance%22%2C%22value%22%3A%7B%22min%22%3A15%7D%7D%2C%7B%22id%22%3A%22implicit.stat_1416292992%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22accessory.belt%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22nonunique%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "heart_2of3": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22name%22%3A%22Heart%20of%20the%20Well%22%2C%22type%22%3A%22Diamond%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A2%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22desecrated.stat_3015669065%22%7D%2C%7B%22id%22%3A%22desecrated.stat_4101445926%22%7D%2C%7B%22id%22%3A%22desecrated.stat_3556824919%22%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "heart_3of3": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22name%22%3A%22Heart%20of%20the%20Well%22%2C%22type%22%3A%22Diamond%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22desecrated.stat_3015669065%22%2C%22value%22%3A%7B%22min%22%3A11%7D%7D%2C%7B%22id%22%3A%22desecrated.stat_4101445926%22%2C%22value%22%3A%7B%22min%22%3A10%7D%7D%2C%7B%22id%22%3A%22desecrated.stat_3556824919%22%2C%22value%22%3A%7B%22min%22%3A8%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "jewel_rage": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2709367754%22%2C%22value%22%3A%7B%22min%22%3A1%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3556824919%22%2C%22value%22%3A%7B%22min%22%3A12%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22jewel%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "jewel_sword": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_3556824919%22%2C%22value%22%3A%7B%22min%22%3A12%7D%7D%5D%7D%2C%7B%22type%22%3A%22count%22%2C%22value%22%3A%7B%22min%22%3A1%7D%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_83050999%22%2C%22value%22%3A%7B%22min%22%3A9%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3141070085%22%2C%22value%22%3A%7B%22min%22%3A8%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22jewel%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "against_darkness": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22name%22%3A%22Against%20the%20Darkness%22%2C%22type%22%3A%22Time-Lost%20Diamond%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_338620903%22%2C%22value%22%3A%7B%22min%22%3A3%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "life_flask": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22type%22%3A%22Ultimate%20Life%20Flask%22%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2503377690%22%2C%22value%22%3A%7B%22min%22%3A28%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "mana_flask": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_3276224428%22%2C%22value%22%3A%7B%22min%22%3A70%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22flask.mana%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "rakiata": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22type%22%3A%22Rakiata%27s%20Flow%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "atalui": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22type%22%3A%22Atalui%27s%20Bloodletting%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "rigwald": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22type%22%3A%22Rigwald%27s%20Ferocity%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "jiquani_severing": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22type%22%3A%22Jiquani%27s%20Soul%20Core%20of%20Severing%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D", "ailith": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22available%22%7D%2C%22type%22%3A%22Ailith%27s%20Chimes%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"};
+
+// =========================================================================
+// UPGRADE ROADMAP & DECISION ENGINE DATA (VERIFIED 1.0.1 PRICES)
+// =========================================================================
+const UPGRADES = [
+  {
+    id: "u_core_uniques",
+    name: "Socle Uniques (Agnar Cold 13%+ + Sacred Flame 45%+ + Bringer 4S + Oro's/Greentusk)",
+    phase: "starter",
+    cost: 8.5,
+    costLabel: "7 – 10 Div",
+    dps: 100, clear: 80, ehp: 40, qol: 10,
+    isBreakpoint: true,
+    tradeUrl: TRADE.agnar_starter,
+    tradeLabel: "Agnar Cold 13%+",
+    why: "Le moteur complet du build. Achète toujours ces 5 pièces en premier pour connaître ton budget exact restant pour les rares.",
+    saveNote: "Indispensable pour activer le build."
+  },
+  {
+    id: "u_starter_rares",
+    name: "Rares Survie Starter (Gants +2, Bottes Deflect 30% MS, Amulette +2 Greatsword, 2 Anneaux PV/Rés/Mana on Kill, Ceinture 2S)",
+    phase: "starter",
+    cost: 7.5,
+    costLabel: "6 – 9 Div",
+    dps: 35, clear: 30, ehp: 95, qol: 9,
+    isBreakpoint: true,
+    tradeUrl: TRADE.boots_starter,
+    tradeLabel: "Bottes Deflect",
+    why: "Cap 75/75/75/75 résistances, +600 PV plats, ~48% Deflect et Mana on Kill. Corrige la fragilité native de Bringer of Rain.",
+    saveNote: "Indispensable avant de lancer les T15."
+  },
+  {
+    id: "u_jewels_flasks",
+    name: "Joyau Rage on Hit + Joyau Sword/Crit + 6L Eviscerate + Ailith's Chimes + Flasques (30% Instant / Low Mana)",
+    phase: "starter",
+    cost: 2.0,
+    costLabel: "1,5 – 2,5 Div",
+    dps: 28, clear: 15, ehp: 35, qol: 10,
+    isBreakpoint: true,
+    tradeUrl: TRADE.jewel_rage,
+    tradeLabel: "Joyau Rage on Hit",
+    why: "Active Berserk + Rageforged II sans dépenser 15 points d'arbre, ajoute les Power Charges gratuites (Ailith's Chimes ~9 Ex) et la Life Flask 30% instant.",
+    saveNote: "Meilleur rapport qualité/prix de tout le build."
+  },
+  {
+    id: "u_heart_2of3",
+    name: "Heart of the Well — 2 mods/3 (Extra Fire + Mana Cost Efficiency)",
+    phase: "mid",
+    cost: 5.5,
+    costLabel: "4,5 – 7 Div",
+    dps: 9, clear: 8, ehp: 5, qol: 9,
+    isBreakpoint: false,
+    tradeUrl: TRADE.heart_2of3,
+    tradeLabel: "Heart 2/3",
+    why: "Sacrifier le Crit Multi (seulement ~2% DPS réel) divise le prix par 3 tout en gardant l'Extra Fire (~7-8% DPS) et la Mana Cost Efficiency (-15% coût mana).",
+    saveNote: "Excellent premier achat post-starter dès 5–7 Div."
+  },
+  {
+    id: "u_amulet_3",
+    name: "Amulette +3 Melee Skills + T1 Accuracy (300+) + Anoint Greatsword",
+    phase: "mid",
+    cost: 8.0,
+    costLabel: "6 – 10 Div",
+    dps: 11, clear: 6, ehp: 6, qol: 4,
+    isBreakpoint: false,
+    tradeUrl: TRADE.amulet_mid,
+    tradeLabel: "Amulette +3",
+    why: "+1 niveau sur Eviscerate/Infernal Step + grosse Accuracy pour sécuriser le cap Crit de Critical Strike.",
+    saveNote: "Bon upgrade DPS autour de 8 Div."
+  },
+  {
+    id: "u_boots_gloves_mid",
+    name: "Gants & Bottes Haute Evasion (550+ Eva, Deflect 21%+, Chaos Res 18%+, Flat Fire/Cold)",
+    phase: "mid",
+    cost: 9.0,
+    costLabel: "7 – 11 Div",
+    dps: 7, clear: 6, ehp: 26, qol: 5,
+    isBreakpoint: false,
+    tradeUrl: TRADE.boots_mid,
+    tradeLabel: "Bottes Mid 550+ Eva",
+    why: "Stalking Panther DOUBLE l'Évasion des gants et bottes : passer de 350 à 600+ Eva t'ajoute un énorme bloc d'Evade + Deflection.",
+    saveNote: "Prioritaire uniquement si tu sens que tu meurs trop en T16."
+  },
+  {
+    id: "u_jiquani",
+    name: "Jiquani's Soul Core of Severing (+1 Strike Skill Gems dans Agnar)",
+    phase: "mid",
+    cost: 19.0,
+    costLabel: "18 – 21 Div",
+    dps: 13, clear: 10, ehp: 0, qol: 3,
+    isBreakpoint: true,
+    tradeUrl: TRADE.jiquani_severing,
+    tradeLabel: "Jiquani Severing",
+    why: "+1 niveau global à tous tes Strike Skills (Eviscerate ET Infernal Step). Gros palier DPS propre et transférable sur un futur Agnar.",
+    saveNote: "Vrai palier DPS à 19 Div — vaut mieux économiser pour ça plutôt que de griller 10 Div sur un petit rare."
+  },
+  {
+    id: "u_rakiata",
+    name: "Rakiata's Flow (sur Infernal Step — Set I Oro's)",
+    phase: "mid",
+    cost: 27.0,
+    costLabel: "25 – 30 Div",
+    dps: 4, clear: 65, ehp: 10, qol: 10,
+    isBreakpoint: true,
+    oroOnly: true,
+    tradeUrl: TRADE.rakiata,
+    tradeLabel: "Rakiata's Flow",
+    why: "TRANSFORMATEUR pour le mapping Oro's : inverse les résistances élémentaires des monstres sur Infernal Step. Fait passer le clear du stade « OK T15 » à « atomise Breach/Delirium 200% ».",
+    saveNote: "Si tu joues Oro's Sacrifice, c'est LE palier n°1 à économiser autour de 27 Div."
+  },
+  {
+    id: "u_against_darkness",
+    name: "Against the Darkness (3–4% Extra Fire sur Notables en rayon)",
+    phase: "mid",
+    cost: 18.0,
+    costLabel: "14 – 24 Div",
+    dps: 14, clear: 12, ehp: 4, qol: 2,
+    isBreakpoint: true,
+    tradeUrl: TRADE.against_darkness,
+    tradeLabel: "Against Darkness",
+    why: "Multiplicateur pur sur 4 à 5 notables dans le socket central (jusqu'à +15–20% Extra Fire total).",
+    saveNote: "Gros scaler DPS universel (Eviscerate + Infernal Step)."
+  },
+  {
+    id: "u_atalui",
+    name: "Atalui's Bloodletting (sur Eviscerate — Coût Vie + 40% Extra Phys)",
+    phase: "endgame",
+    cost: 38.0,
+    costLabel: "35 – 42 Div",
+    dps: 24, clear: 10, ehp: 12, qol: 10,
+    isBreakpoint: true,
+    tradeUrl: TRADE.atalui,
+    tradeLabel: "Atalui's Bloodletting",
+    why: "Supprime DÉFINITIVEMENT le problème de mana d'Eviscerate (le Leech Froid d'Agnar rembourse le coût en Vie instantanément) tout en ajoutant un énorme multiplicateur de dégâts.",
+    saveNote: "LE plus gros palier QoL + DPS du build (38 Div). Vaut largement le coup d'économiser plutôt que de disperser 15–20 Div."
+  },
+  {
+    id: "u_agnar_endgame",
+    name: "Agnar Runemastered Cold Endgame (Crit ≥ 14,3%, 3–7 / 4–7 Cold/lvl)",
+    phase: "endgame",
+    cost: 50.0,
+    costLabel: "40 – 80 Div",
+    dps: 26, clear: 20, ehp: 5, qol: 4,
+    isBreakpoint: true,
+    tradeUrl: TRADE.agnar_endgame,
+    tradeLabel: "Agnar Endgame",
+    why: "Enorme bond de base Crit et de dégâts plats Cold qui se multiplient avec tout ton Crit Multi et Extra Fire.",
+    saveNote: "Gros cap Endgame : ne le vise qu'après Rakiata / Atalui."
+  },
+  {
+    id: "u_oros_endgame",
+    name: "Oro's Sacrifice Overcorrupted (13–15% Extra Fire, ≤ 0,9s Frenzy)",
+    phase: "endgame",
+    cost: 22.0,
+    costLabel: "15 – 30 Div",
+    dps: 5, clear: 28, ehp: 0, qol: 7,
+    isBreakpoint: false,
+    oroOnly: true,
+    tradeUrl: TRADE.oros_endgame,
+    tradeLabel: "Oro's Corrompu",
+    why: "Accélère le tick de Frenzy Charge (0,82–0,9s) et booste fortement les dégâts d'Infernal Step.",
+    saveNote: "À acheter uniquement APRÈS Rakiata's Flow."
+  },
+  {
+    id: "u_sacred_endgame",
+    name: "Sacred Flame Haut Roll (55–60% Extra Fire) + Bringer of Rain 800%+",
+    phase: "endgame",
+    cost: 15.0,
+    costLabel: "12 – 20 Div",
+    dps: 9, clear: 5, ehp: 15, qol: 3,
+    isBreakpoint: false,
+    tradeUrl: TRADE.sacred_flame_endgame,
+    tradeLabel: "Sacred Flame 55%+",
+    why: "Peaufinage solide en fin de progression : +10% Extra Fire + gros gain d'Évasion/Armure sur le casque.",
+    saveNote: "Upgrade de finition."
+  },
+  {
+    id: "u_rigwald",
+    name: "Rigwald's Ferocity (Luxe ultime sur Eviscerate — +30% More Damage)",
+    phase: "endgame",
+    cost: 118.0,
+    costLabel: "110 – 125 Div",
+    dps: 22, clear: 0, ehp: 0, qol: 1,
+    isBreakpoint: false,
+    tradeUrl: TRADE.rigwald,
+    tradeLabel: "Rigwald's Ferocity",
+    why: "Optimisation de tout dernier rang une fois que tout le reste du build est déjà parfait.",
+    saveNote: "Très faible ROI par Divine (118 Div) : strictement dernier achat."
+  }
+];
+
+// =========================================================================
+// GEAR BY TIER WITH DYNAMIC STAT WEIGHTS & VERIFIED TRADE 1.0.1 URLS
+// =========================================================================
+const GEAR_TIERS = {
+  starter: {
+    budgetPill: "Budget cible : ~15 – 20 Div",
+    orderNote: "<strong>Ordre d'achat impératif (départ à poil) :</strong> <strong>1)</strong> Uniques moteurs (Agnar + Sacred Flame + Bringer of Rain + Oro's/Greentusk) → <strong>2)</strong> Gants +2 & Amulette +2 → <strong>3)</strong> Bottes Deflect, Ceinture & 2 Anneaux en <strong>dernier</strong> pour boucher exactement tes résistances à 75% et tes 101 DEX.",
+    slots: [
+      {
+        id: "g_w2_main", slot: "Weapon Set II — Main Principale (Verrouillée)", rarity: "unique",
+        name: "Agnar (Variante Cold 7,5% base Crit)", base: "Runemastered Vampiric Longsword",
+        price: "5 – 7 Div", defaultCost: 6,
+        sockets: "2 Sockets → 2× Soul Core of Citaqualotl (+80% Elemental Damage with Attacks, ~75 Ex pièce)",
+        weights: [
+          { stat: "Base Cold + Crit ≥ 13% (OBLIGATOIRE)", w: 100, color: "var(--cyan)" },
+          { stat: "Added Cold Damage per Level (3–6+)", w: 92, color: "var(--cyan)" },
+          { stat: "Critical Damage Bonus (+12–20%)", w: 70, color: "var(--gold)" },
+          { stat: "Life Leech (8–12% fonctionne sur Froid)", w: 50, color: "var(--green)" }
+        ],
+        links: [{ label: "Trade : Agnar Cold ≥ 13% Crit", url: TRADE.agnar_starter }]
+      },
+      {
+        id: "g_w2_off", slot: "Weapon Set II — Main Secondaire", rarity: "unique",
+        name: "Sacred Flame", base: "Shrine Sceptre",
+        price: "1,5 – 2,5 Div", defaultCost: 2,
+        sockets: "0–1 Socket (optionnel : Rabbit Idol plus tard). Donne ~50–65 Spirit pour Overwhelming Presence en Set II.",
+        weights: [
+          { stat: "Gain % Damage as Extra Fire (45–52%)", w: 100, color: "var(--ember)" },
+          { stat: "Aura Résistance la plus basse (fixe)", w: 90, color: "var(--cyan)" },
+          { stat: "Spirit total ≥ 50 (pour Set II)", w: 80, color: "var(--gold)" }
+        ],
+        links: [{ label: "Trade : Sacred Flame ≥ 45%", url: TRADE.sacred_flame_starter }]
+      },
+      {
+        id: "g_w1", slot: "Weapon Set I — Mapping / Générateur Frenzy", rarity: "unique",
+        dynamicVariant: true,
+        oro: {
+          name: "Oro's Sacrifice (basique) + Agnar verrouillée", base: "Twilight Longsword (en Off-hand Set I)",
+          price: "0,3 – 1 Div", defaultCost: 0.5,
+          sockets: "Verrouille Agnar en main principale sur les 2 sets. Oro's donne Infernal Step (339k DPS en Starter !) + 1 Frenzy/s.",
+          weights: [
+            { stat: "Gain 1 Frenzy every ≤ 1,0s", w: 95, color: "var(--ember)" },
+            { stat: "Flat Fire Damage (240–380+)", w: 80, color: "var(--ember)" },
+            { stat: "Attack Speed (16–22%)", w: 65, color: "var(--gold)" }
+          ],
+          links: [
+            { label: "Trade : Oro's Sacrifice", url: TRADE.oros_basic },
+            { label: "Plan B : Greentusk", url: TRADE.greentusk, alt: true }
+          ]
+        },
+        gt: {
+          name: "2× Greentusk (Main + Off-hand Set I)", base: "Sanctuary Sword",
+          price: "~0,2 Div la paire", defaultCost: 0.2,
+          sockets: "Prends les 2 moins chères. 1 clic d'Engage en Set I = 3 Frenzy Charges instantanées, puis Eviscerate en Set II.",
+          weights: [
+            { stat: "Double mécanique Parried (fixe)", w: 100, color: "var(--green)" },
+            { stat: "Attack Speed local (bonus confort)", w: 45, color: "var(--gold)" }
+          ],
+          links: [
+            { label: "Trade : Greentusk", url: TRADE.greentusk },
+            { label: "Alternative : Oro's", url: TRADE.oros_basic, alt: true }
+          ]
+        }
+      },
+      {
+        id: "g_helm", slot: "Casque (remplace le plastron)", rarity: "unique",
+        name: "The Bringer of Rain (4 Sockets)", base: "Decorated Helm",
+        price: "0,5 – 1,5 Div", defaultCost: 1,
+        sockets: "4 Sockets → 4× Greater Body Rune (+300 PV plats, ~3 Ex pièce ! Compte comme un plastron).",
+        weights: [
+          { stat: "4 Augment Sockets (OBLIGATOIRE)", w: 100, color: "var(--red)" },
+          { stat: "Life Regen/s (50–60 contre Berserk)", w: 90, color: "var(--green)" },
+          { stat: "Armour & Evasion (720%+, doublé !)", w: 85, color: "var(--cyan)" },
+          { stat: "Flat Accuracy (250–300)", w: 80, color: "var(--gold)" }
+        ],
+        links: [{ label: "Trade : Bringer 4S ≥ 720% & Regen", url: TRADE.bringer_starter }]
+      },
+      {
+        id: "g_gloves", slot: "Gants", rarity: "rare",
+        name: "Gants Evasion +2 Melee Skills", base: "Pure Evasion (doublée par Stalking Panther)",
+        price: "1,5 – 2,5 Div", defaultCost: 2,
+        sockets: "1 Socket → Greater Iron Rune (+18% Evasion locale, doublée !) ou Résistance si besoin.",
+        weights: [
+          { stat: "+2 to Level of all Melee Skills", w: 100, color: "var(--gold)" },
+          { stat: "Maximum Life (65–95+)", w: 92, color: "var(--green)" },
+          { stat: "Evasion Rating ≥ 350 (×2 passif)", w: 85, color: "var(--cyan)" },
+          { stat: "Flat Fire/Cold ou Résistances", w: 65, color: "var(--ember)" }
+        ],
+        links: [{ label: "Trade : Gants +2 Melee / Eva / PV", url: TRADE.gloves_starter }]
+      },
+      {
+        id: "g_boots", slot: "Bottes (Clé Survie v2)", rarity: "rare",
+        name: "Bottes Evasion + Deflection + 30% MS", base: "Pure Evasion",
+        price: "1 – 2 Div", defaultCost: 1.5,
+        sockets: "1 Socket → Greater Iron Rune (+18% Evasion locale) ou Soul Core of Tacati (+11% Chaos Res).",
+        weights: [
+          { stat: "30% Movement Speed", w: 100, color: "var(--gold)" },
+          { stat: "Deflection = 18–23% of Evasion (CLÉ)", w: 96, color: "var(--green)" },
+          { stat: "Maximum Life (65–95+)", w: 90, color: "var(--green)" },
+          { stat: "Evasion ≥ 350 + Chaos/Elem Res", w: 82, color: "var(--cyan)" }
+        ],
+        links: [{ label: "Trade : Bottes 30% MS + Deflect + PV", url: TRADE.boots_starter }]
+      },
+      {
+        id: "g_amulet", slot: "Amulette", rarity: "rare",
+        name: "Amulette +2 Melee + Accuracy + PV", base: "Jade / Amber / Turquoise Amulet",
+        price: "1,5 – 2,5 Div", defaultCost: 2,
+        sockets: "Anoint : Greatsword (+30% Crit Multi + 0,3m portée) = Diluted Guilt + Disgust + Envy (~37 Ex).",
+        weights: [
+          { stat: "+2 to Level of all Melee Skills", w: 100, color: "var(--gold)" },
+          { stat: "Flat Accuracy Rating (250–400+)", w: 95, color: "var(--cyan)" },
+          { stat: "Maximum Life (60–90+)", w: 88, color: "var(--green)" },
+          { stat: "Crit Chance / Dex / Résistances", w: 70, color: "var(--ember)" }
+        ],
+        links: [
+          { label: "Trade : Amulette Non-Corrompue", url: TRADE.amulet_starter },
+          { label: "Trade : Déjà Anoint Greatsword", url: TRADE.amulet_anointed, alt: true }
+        ]
+      },
+      {
+        id: "g_ring1", slot: "Anneau 1 — Sustain Mana Mapping", rarity: "rare",
+        name: "Anneau PV + Résistances + Mana on Kill", base: "Sapphire / Ruby / Topaz / Amethyst Ring",
+        price: "0,8 – 1,5 Div", defaultCost: 1,
+        sockets: "1 seule ligne « Gain 15–30 Mana per enemy killed » règle 100% du mana en mapping sans Atalui.",
+        weights: [
+          { stat: "Gain Mana per Enemy Killed (15+)", w: 100, color: "var(--cyan)" },
+          { stat: "Total Elemental Res (70%+)", w: 95, color: "var(--gold)" },
+          { stat: "Maximum Life (65–95+)", w: 92, color: "var(--green)" },
+          { stat: "Accuracy / Flat Cold-Fire", w: 60, color: "var(--ember)" }
+        ],
+        links: [{ label: "Trade : Anneau Mana on Kill + PV + Rés", url: TRADE.ring_mana_kill }]
+      },
+      {
+        id: "g_ring2", slot: "Anneau 2 — Cap Résistances & Chaos", rarity: "rare",
+        name: "Anneau PV + Résistances + Chaos Res", base: "Amethyst / Ruby / Prismatic Ring",
+        price: "0,8 – 1,5 Div", defaultCost: 1,
+        sockets: "Remplace le Grip of Kulemak (trop glass-cannon à 15–20 Div) pour sécuriser 75% Chaos Res et +70 PV.",
+        weights: [
+          { stat: "Total Elemental Res (75%+)", w: 100, color: "var(--gold)" },
+          { stat: "Chaos Resistance (18–25%+)", w: 95, color: "var(--purple)" },
+          { stat: "Maximum Life (65–95+)", w: 92, color: "var(--green)" },
+          { stat: "Flat Cold / Fire to Attacks", w: 55, color: "var(--ember)" }
+        ],
+        links: [{ label: "Trade : Anneau Rés + Chaos + PV", url: TRADE.ring_res_chaos }]
+      },
+      {
+        id: "g_belt", slot: "Ceinture", rarity: "rare",
+        name: "Ceinture 2 Charm Slots + PV + Rés + Chaos", base: "Mail / Plate / Utility Belt (2+ Charm Slots)",
+        price: "0,5 – 1 Div", defaultCost: 0.7,
+        sockets: "2 Charms actifs : Breath of the Mountains (Power Charge) + Forsaken Bangle (Chaos Recoup).",
+        weights: [
+          { stat: "Has 2+ Charm Slots (Implicit)", w: 100, color: "var(--gold)" },
+          { stat: "Maximum Life (80–120+)", w: 95, color: "var(--green)" },
+          { stat: "Elem Res (60%+) + Chaos Res (15%+)", w: 90, color: "var(--purple)" },
+          { stat: "Strength / Flask Charges", w: 60, color: "var(--cyan)" }
+        ],
+        links: [{ label: "Trade : Ceinture 2S + PV + Chaos", url: TRADE.belt_starter }]
+      },
+      {
+        id: "g_jewels", slot: "Joyaux (3 Sockets d'Arbre)", rarity: "rare",
+        name: "1× Ruby Rage on Hit + 2× Ruby Crit/Sword (ou Heart 2/3)", base: "Ruby Jewel / Diamond",
+        price: "1 – 1,5 Div (ou +5D avec Heart 2/3)", defaultCost: 1.2,
+        sockets: "OBLIGATOIRE : 1 joyau « Gain 1 Rage on Melee Hit » pour alimenter Berserk et Rageforged II !",
+        weights: [
+          { stat: "Gain 1 Rage on Melee Hit (1 joyau)", w: 100, color: "var(--red)" },
+          { stat: "Critical Damage Bonus (12–18%)", w: 90, color: "var(--gold)" },
+          { stat: "Sword / Elemental Damage (8–12%)", w: 78, color: "var(--cyan)" },
+          { stat: "Evasion Rating / Res (bonus)", w: 55, color: "var(--green)" }
+        ],
+        links: [
+          { label: "Trade : Joyau Rage + Crit Multi", url: TRADE.jewel_rage },
+          { label: "Trade : Joyau Sword + Crit Multi", url: TRADE.jewel_sword, alt: true }
+        ]
+      },
+      {
+        id: "g_flasks", slot: "Flasques & Utilitaires", rarity: "rare",
+        name: "Life Flask 30% Instant + Mana Flask Low Mana + 6L", base: "Ultimate Life Flask / Mana Flask",
+        price: "0,5 – 0,8 Div", defaultCost: 0.6,
+        sockets: "Perfect Jeweller's Orb (~0,3 Div) sur Eviscerate + Ailith's Chimes (~9 Ex) sur Rending Dash.",
+        weights: [
+          { stat: "Life Flask : 28–30% Instant Recovery", w: 100, color: "var(--red)" },
+          { stat: "Mana Flask : 70–80% more on Low Mana", w: 92, color: "var(--cyan)" },
+          { stat: "20% Qualité sur Eviscerate & Flasques", w: 85, color: "var(--gold)" }
+        ],
+        links: [
+          { label: "Trade : Life Flask 28–30% Instant", url: TRADE.life_flask },
+          { label: "Trade : Mana Flask Low Mana", url: TRADE.mana_flask, alt: true }
+        ]
+      }
+    ]
+  },
+
+  mid: {
+    budgetPill: "Budget cumulé : ~35 – 65 Div",
+    orderNote: "<strong>Objectif Palier Mid-Budget :</strong> on franchit les vrais paliers multiplicateurs (<strong>Heart of the Well 2/3</strong>, <strong>Jiquani's Soul Core of Severing</strong>, <strong>Rakiata's Flow</strong> pour Oro's, <strong>Amulette +3</strong> et armures <strong>550+ Evasion</strong>). Ne disperse pas 10 Div sur des petits rares avant d'avoir sécurisé tes paliers clés.",
+    slots: [
+      {
+        id: "m_rakiata", slot: "Support Clé Set I (Oro's)", rarity: "unique",
+        name: "Rakiata's Flow (sur Infernal Step)", base: "Lineage Support Gem",
+        price: "25 – 30 Div", defaultCost: 27,
+        sockets: "Remplace Close Combat II sur Infernal Step. Inverse les résistances élémentaires ennemies (énorme bond en Breach/Delirium 200%).",
+        weights: [
+          { stat: "Clear Speed T16 / Delirium (Set I)", w: 100, color: "var(--ember)" },
+          { stat: "Confort Mapping (0 pause)", w: 95, color: "var(--gold)" }
+        ],
+        links: [{ label: "Trade : Rakiata's Flow", url: TRADE.rakiata }]
+      },
+      {
+        id: "m_jiquani", slot: "Socket Agnar (Set II)", rarity: "unique",
+        name: "Jiquani's Soul Core of Severing", base: "Soul Core (remplace 1 Citaqualotl)",
+        price: "18 – 21 Div", defaultCost: 19,
+        sockets: "Donne +1 to Level of all Strike Skill Gems (booste Eviscerate ET Infernal Step). Garde 1× Citaqualotl dans le 2e socket.",
+        weights: [
+          { stat: "+1 Strike Skill Gems (DPS pur)", w: 100, color: "var(--cyan)" },
+          { stat: "S'applique aux 2 skills majeurs", w: 90, color: "var(--gold)" }
+        ],
+        links: [{ label: "Trade : Jiquani's Soul Core of Severing", url: TRADE.jiquani_severing }]
+      },
+      {
+        id: "m_heart", slot: "Joyau Unique 1", rarity: "unique",
+        name: "Heart of the Well (2 mods clés sur 3)", base: "Diamond Jewel",
+        price: "4,5 – 7 Div", defaultCost: 5.5,
+        sockets: "Prends Extra Fire (10–15%) + Mana Cost Efficiency (10–16%). Ignore le Crit Multi (seulement ~2% DPS).",
+        weights: [
+          { stat: "Gain % Damage as Extra Fire (Desecrated)", w: 100, color: "var(--ember)" },
+          { stat: "Mana Cost Efficiency (Desecrated)", w: 92, color: "var(--cyan)" },
+          { stat: "Crit Damage Bonus (optionnel ici)", w: 35, color: "var(--text-3)" }
+        ],
+        links: [{ label: "Trade : Heart of the Well (2/3 mods)", url: TRADE.heart_2of3 }]
+      },
+      {
+        id: "m_atd", slot: "Joyau Unique 2", rarity: "unique",
+        name: "Against the Darkness (Extra Fire)", base: "Time-Lost Diamond (Socket central)",
+        price: "14 – 24 Div", defaultCost: 18,
+        sockets: "À placer dans le socket entouré de 4–5 notables alloués. Cherche 3% ou 4% Extra Fire par Notable.",
+        weights: [
+          { stat: "Notables grant 3–4% Extra Fire", w: 100, color: "var(--ember)" },
+          { stat: "2e mod utile (Cold/Chaos Res ou Acc)", w: 60, color: "var(--cyan)" }
+        ],
+        links: [{ label: "Trade : Against the Darkness ≥ 3% Fire", url: TRADE.against_darkness }]
+      },
+      {
+        id: "m_amulet", slot: "Amulette Mid", rarity: "rare",
+        name: "Amulette +3 Melee + T1 Accuracy", base: "Jade / Amber Amulet (Non-Corrompue)",
+        price: "6 – 10 Div", defaultCost: 8,
+        sockets: "Anoint Greatsword (~37 Ex) + Reaver Catalysts sur Accuracy/Attack si pertinent.",
+        weights: [
+          { stat: "+3 to Level of all Melee Skills", w: 100, color: "var(--gold)" },
+          { stat: "Accuracy Rating ≥ 300", w: 92, color: "var(--cyan)" },
+          { stat: "Crit Chance / Life / Dex", w: 75, color: "var(--green)" }
+        ],
+        links: [{ label: "Trade : Amulette +3 Melee & ≥ 300 Acc", url: TRADE.amulet_mid }]
+      },
+      {
+        id: "m_armour", slot: "Gants & Bottes Haute Evasion", rarity: "rare",
+        name: "Gants 550+ Eva (+2 Melee) & Bottes 550+ Eva (Deflect 21%+)", base: "Polished Bracers / Leatherplate Boots",
+        price: "7 – 11 Div la paire", defaultCost: 9,
+        sockets: "Stalking Panther double l'Évasion : c'est ton plus gros levier de survie (Evade 72%+ / Deflect 55%+).",
+        weights: [
+          { stat: "Evasion ≥ 550–700 (×2 par Amazone)", w: 100, color: "var(--cyan)" },
+          { stat: "Deflection 21–23% (Bottes)", w: 96, color: "var(--green)" },
+          { stat: "+2 Melee + Flat Dmg/AS (Gants)", w: 92, color: "var(--gold)" },
+          { stat: "Life 70+ & Chaos Res 18%+", w: 85, color: "var(--purple)" }
+        ],
+        links: [
+          { label: "Trade : Gants Mid 550+ Eva", url: TRADE.gloves_mid },
+          { label: "Trade : Bottes Mid 550+ Eva", url: TRADE.boots_mid, alt: true }
+        ]
+      }
+    ]
+  },
+
+  endgame: {
+    budgetPill: "Budget cumulé : ~100 – 200+ Div",
+    orderNote: "<strong>Objectif Palier Endgame :</strong> on débloque <strong>Atalui's Bloodletting</strong> (zéro souci de mana + gros burst), un <strong>Agnar quasi-parfait (14,3%+ Crit)</strong>, un <strong>Oro's sur-corrompu</strong> et les joyaux 3/3. <em>Rigwald's Ferocity</em> (~118 Div) n'arrive qu'en tout dernier.",
+    slots: [
+      {
+        id: "e_atalui", slot: "Support Clé Set II (Eviscerate)", rarity: "unique",
+        name: "Atalui's Bloodletting", base: "Lineage Support Gem",
+        price: "35 – 42 Div", defaultCost: 38,
+        sockets: "Convertit le coût mana d'Eviscerate en Vie (remboursée par le Leech Froid d'Agnar) + jusqu'à +40% Extra Phys.",
+        weights: [
+          { stat: "Élimine définitivement le coût Mana", w: 100, color: "var(--green)" },
+          { stat: "Gros multiplicateur DPS Eviscerate", w: 95, color: "var(--cyan)" }
+        ],
+        links: [{ label: "Trade : Atalui's Bloodletting", url: TRADE.atalui }]
+      },
+      {
+        id: "e_agnar", slot: "Weapon Set II — Endgame", rarity: "unique",
+        name: "Agnar Runemastered Cold Haut Roll", base: "Runemastered Vampiric Longsword",
+        price: "40 – 80+ Div", defaultCost: 50,
+        sockets: "Jiquani's Soul Core of Severing + Soul Core of Citaqualotl (ou 2e Jiquani si budget illimité).",
+        weights: [
+          { stat: "Crit Chance ≥ 14,3% – 15%", w: 100, color: "var(--cyan)" },
+          { stat: "Added Cold/lvl (3–7 ou 4–7)", w: 98, color: "var(--cyan)" },
+          { stat: "Crit Damage Bonus (+16–20%)", w: 85, color: "var(--gold)" }
+        ],
+        links: [{ label: "Trade : Agnar Endgame ≥ 14,3% Crit", url: TRADE.agnar_endgame }]
+      },
+      {
+        id: "e_oros", slot: "Weapon Set I — Endgame", rarity: "unique",
+        name: "Oro's Sacrifice Overcorrupted", base: "Twilight Longsword (Corrompue)",
+        price: "15 – 30 Div", defaultCost: 22,
+        sockets: "Vise ≥ 13–15% Extra Fire par Sacrificial Flame et ≤ 0,85–0,90s par Frenzy Charge (bonus : Bejewelled).",
+        weights: [
+          { stat: "Extra Fire par Flame (13–15%)", w: 100, color: "var(--ember)" },
+          { stat: "Frenzy tick ≤ 0,90s", w: 90, color: "var(--gold)" },
+          { stat: "Overcorrupted Flat Fire (280–450+)", w: 85, color: "var(--ember)" }
+        ],
+        links: [{ label: "Trade : Oro's Overcorrupted", url: TRADE.oros_endgame }]
+      },
+      {
+        id: "e_sacred_bringer", slot: "Sacred Flame 55%+ & Bringer 800%+", rarity: "unique",
+        name: "Sacred Flame Haut Roll + Bringer of Rain 800%+", base: "Shrine Sceptre / Decorated Helm",
+        price: "12 – 20 Div", defaultCost: 15,
+        sockets: "Sacred Flame 55–60% Extra Fire + Bringer 800%+ Arm/Eva, 280+ Acc, 110%+ Crit.",
+        weights: [
+          { stat: "Sacred Flame ≥ 55% Extra Fire", w: 95, color: "var(--ember)" },
+          { stat: "Bringer ≥ 800% Arm/Eva & ≥ 110% Crit", w: 92, color: "var(--cyan)" }
+        ],
+        links: [
+          { label: "Trade : Sacred Flame ≥ 55%", url: TRADE.sacred_flame_endgame },
+          { label: "Trade : Bringer Endgame 800%+", url: TRADE.bringer_endgame, alt: true }
+        ]
+      },
+      {
+        id: "e_heart3", slot: "Joyau Unique Parfait", rarity: "unique",
+        name: "Heart of the Well — 3 mods/3", base: "Diamond Jewel",
+        price: "15 – 25 Div", defaultCost: 18,
+        sockets: "Extra Fire (11–15%) + Mana Cost Efficiency (10–16%) + Critical Damage Bonus (8–12%).",
+        weights: [
+          { stat: "Extra Fire ≥ 11%", w: 100, color: "var(--ember)" },
+          { stat: "Mana Cost Efficiency ≥ 10%", w: 85, color: "var(--cyan)" },
+          { stat: "Crit Damage Bonus ≥ 8%", w: 70, color: "var(--gold)" }
+        ],
+        links: [{ label: "Trade : Heart of the Well 3/3", url: TRADE.heart_3of3 }]
+      },
+      {
+        id: "e_rigwald", slot: "Luxe Ultime (Dernier achat)", rarity: "unique",
+        name: "Rigwald's Ferocity", base: "Lineage Support Gem (sur Eviscerate)",
+        price: "110 – 125 Div", defaultCost: 118,
+        sockets: "Remplace Rapid Attacks II sur Eviscerate (+30% More Damage en Set II). À n'acheter qu'une fois tout le reste terminé.",
+        weights: [
+          { stat: "+30% More Damage (Set II)", w: 100, color: "var(--purple)" },
+          { stat: "ROI faible par Divine (luxe final)", w: 25, color: "var(--red)" }
+        ],
+        links: [{ label: "Trade : Rigwald's Ferocity", url: TRADE.rigwald }]
+      }
+    ]
+  }
+};
+
+// =========================================================================
+// GEM LINKS DATA
+// =========================================================================
+const GEM_GROUPS = [
+  {
+    name: "Eviscerate", level: "Niv. 20 • 20% Q • 6-Link", set: "set-2", setText: "SET II UNIQUEMENT",
+    note: "Skill DPS principal (Agnar + Sacred Flame). En Endgame : Atalui's Bloodletting remplace Rapid Attacks II.",
+    gems: [
+      { n: "Close Combat II", c: "g", tag: "Starter" },
+      { n: "Rageforged II", c: "r", tag: "Starter (via Joyau Rage)" },
+      { n: "Heightened Charges", c: "g", tag: "Starter" },
+      { n: "Elemental Armament II", c: "r", tag: "Starter" },
+      { n: "Rapid Attacks II  →  Atalui / Rigwald", c: "g", tag: "Upgrade Endgame" }
+    ]
+  },
+  {
+    name: "Infernal Step (via Oro's Sacrifice)", level: "Niv. 18 • 5-Link", set: "set-1", setText: "SET I (ORO'S)",
+    oroOnly: true,
+    note: "339k DPS déjà en Starter ! En Mid-Budget (~27D) : remplace Close Combat II par Rakiata's Flow.",
+    gems: [
+      { n: "Swift Affliction II", c: "g", tag: "Starter" },
+      { n: "Ancestral Call II", c: "r", tag: "Starter" },
+      { n: "Close Combat II  →  Rakiata's Flow", c: "g", tag: "Upgrade 27 Div" },
+      { n: "Elemental Armament II", c: "r", tag: "Starter" }
+    ]
+  },
+  {
+    name: "Engage (via 2× Greentusk)", level: "Niv. 12 MAX • 20% Q", set: "set-1", setText: "SET I (GREENTUSK)",
+    gtOnly: true,
+    note: "Garde Engage niv. 10–14 max pour limiter le coût mana. 1 clic = 3 Frenzy Charges instantanées.",
+    gems: [
+      { n: "Rapid Attacks II", c: "g", tag: "Vitesse" },
+      { n: "Charge Profusion II", c: "g", tag: "Frenzy" },
+      { n: "Rage III", c: "r", tag: "Rage" },
+      { n: "Lifetap", c: "r", tag: "0 Mana" }
+    ]
+  },
+  {
+    name: "Rending Dash", level: "Niv. 18 • 20% Q", set: "set-2", setText: "SET II",
+    note: "Génère tes 3 Power Charges gratuitement grâce à Ailith's Chimes (~9 Ex).",
+    gems: [
+      { n: "Ailith's Chimes (~9 Ex)", c: "b", tag: "Power Charges" },
+      { n: "Culmination II", c: "g", tag: "Combo" },
+      { n: "Charge Profusion II", c: "g", tag: "Bonus Charges" },
+      { n: "Efficiency II", c: "b", tag: "Coût réduit" }
+    ]
+  },
+  {
+    name: "Freezing Mark", level: "Niv. 10 • 20% Q", set: "set-both", setText: "SET I + II",
+    note: "Clé sur les boss : gèle plus vite (active 50% Cold Pen d'Agnar) et rend du mana via Mark of Siphoning II.",
+    gems: [
+      { n: "Charged Mark", c: "g", tag: "Charges" },
+      { n: "Eternal Mark", c: "b", tag: "Durée" },
+      { n: "Mark of Siphoning II", c: "b", tag: "Sustain Mana" }
+    ]
+  },
+  {
+    name: "Infernal Cry", level: "Niv. 14 • 20% Q", set: "set-both", setText: "SET I + II",
+    note: "À lancer avant un gros Eviscerate sur boss (et déclenche Rakiata's Flow en variante Oro's).",
+    gems: [
+      { n: "Raging Cry", c: "r", tag: "Rage" },
+      { n: "Tireless", c: "r", tag: "Coût" },
+      { n: "Echoing Cry", c: "r", tag: "Empower" },
+      { n: "Cooldown Recovery II", c: "b", tag: "CDR" }
+    ]
+  },
+  {
+    name: "Buffs Spirit (100 Set I / 150 Set II)", level: "Niv. 11–14 • 20% Q", set: "set-both", setText: "VERROUILLAGE CLÉ",
+    note: "Overwhelming Presence DOIT être coché en Set II uniquement.",
+    gems: [
+      { n: "Wind Dancer (30 Spirit • Set I+II) + Maim / Blind / Knockback", c: "g", tag: "Défense" },
+      { n: "Berserk (30 Spirit • Set I+II)", c: "r", tag: "DPS Rage" },
+      { n: "Charge Regulation (30 Spirit • Set I+II) + Precision I (10)", c: "g", tag: "+30% Acc" },
+      { n: "Overwhelming Presence (30 Spirit • SET II) + Precision II (20)", c: "r", tag: "+50% Acc" }
+    ]
+  }
+];
+
+// =========================================================================
+// STATE & PERSISTENCE (localStorage)
+// =========================================================================
+const STORAGE_KEY = "poe2_eviscerate_amazon_101_v1";
+const defaultState = {
+  tab: "advisor",
+  variant: "oro",
+  tier: "starter",
+  divines: 20,
+  focus: "balanced",
+  ownedUpgrades: {},
+  ownedGear: {},
+  spentGear: {},
+  transChecks: {}
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(defaultState);
+    return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+  } catch {
+    return structuredClone(defaultState);
+  }
+}
+let state = loadState();
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+}
+
+// =========================================================================
+// DECISION ENGINE ("ACHETER MAINTENANT" vs "ÉCONOMISER")
+// =========================================================================
+function getUpgradeScore(u, focus) {
+  if (focus === "clear") return u.clear * 2.2 + u.dps * 0.7 + u.qol * 2.0 + u.ehp * 0.4;
+  if (focus === "boss")  return u.dps * 2.3 + u.qol * 1.1 + u.ehp * 0.5 + u.clear * 0.2;
+  if (focus === "ehp")   return u.ehp * 2.4 + u.qol * 2.2 + u.dps * 0.6 + u.clear * 0.4;
+  return u.dps * 1.35 + u.clear * 1.15 + u.ehp * 1.15 + u.qol * 2.2;
+}
+
+function renderAdvisor() {
+  const budget = Math.max(0, Number(state.divines) || 0);
+  const focus = state.focus;
+
+  // Filter upgrades relevant to current variant
+  const activeUpgrades = UPGRADES.filter(u => !(state.variant === "gt" && u.oroOnly));
+  const remaining = activeUpgrades.filter(u => !state.ownedUpgrades[u.id]);
+
+  // Score every remaining upgrade
+  const scored = remaining.map(u => {
+    const impact = getUpgradeScore(u, focus);
+    const roi = impact / Math.max(1, u.cost);
+    return { ...u, impact, roi };
+  });
+
+  // Check if Starter core is not yet owned
+  const unownedStarter = scored.filter(u => u.phase === "starter");
+  const affordable = scored.filter(u => u.cost <= budget).sort((a, b) => b.roi - a.roi);
+  const breakpointsAbove = scored
+    .filter(u => u.cost > budget && u.isBreakpoint)
+    .sort((a, b) => (a.cost - budget) - (b.cost - budget));
+
+  // Build optimal greedy basket for current budget (when buying now)
+  let remBudget = budget;
+  const basket = [];
+  const candidatesForBasket = [...scored].sort((a, b) => {
+    // Starter always first
+    if (a.phase === "starter" && b.phase !== "starter") return -1;
+    if (b.phase === "starter" && a.phase !== "starter") return 1;
+    return b.roi - a.roi;
+  });
+  for (const item of candidatesForBasket) {
+    if (item.cost <= remBudget) {
+      basket.push(item);
+      remBudget = Math.round((remBudget - item.cost) * 10) / 10;
+    }
+  }
+
+  // Decide: BUY NOW vs SAVE FOR BREAKPOINT
+  let verdictHtml = "";
+  if (remaining.length === 0) {
+    verdictHtml = `
+      <div class="verdict-box verdict-done">
+        <span class="pill pill-purple">Build 100% complété</span>
+        <div class="verdict-headline">Toutes les pièces de la feuille de route sont cochées !</div>
+        <div style="font-size:13px;color:var(--text-2);">Tu es au plafond du build. À ce stade, seuls des crafts miroir, un Mageblood ou des double-corruptions extrêmes apportent encore du gain.</div>
+      </div>`;
+  } else if (unownedStarter.length > 0 && budget < unownedStarter[0].cost) {
+    const need = Math.ceil((unownedStarter[0].cost - budget) * 10) / 10;
+    verdictHtml = `
+      <div class="verdict-box verdict-save">
+        <span class="pill pill-gold">⏳ Économiser avant la transition</span>
+        <div class="verdict-headline">Garde tes ${budget} Div — il te manque environ ${need} Div pour le socle de départ</div>
+        <div style="font-size:13px;color:var(--text-2);">Ne transitionne pas à moitié : sécurise d'abord le socle complet Starter (~15–18 Div) pour passer directement en T15 proprement.</div>
+      </div>`;
+  } else if (affordable.length === 0) {
+    const nextTarget = breakpointsAbove[0] || scored.sort((a, b) => a.cost - b.cost)[0];
+    const missing = Math.ceil((nextTarget.cost - budget) * 10) / 10;
+    verdictHtml = `
+      <div class="verdict-box verdict-save">
+        <span class="pill pill-gold">⏳ Économiser encore +${missing} Div</span>
+        <div class="verdict-headline">Ne dépense rien maintenant — vise directement : ${nextTarget.name}</div>
+        <div style="font-size:13px;color:var(--text-2);margin-bottom:10px;">
+          Coût estimé : <strong>${nextTarget.costLabel}</strong> (il te manque <strong>~${missing} Div</strong>). ${nextTarget.why}
+        </div>
+        <a class="btn-trade" href="${nextTarget.tradeUrl}" target="_blank" rel="noopener">🔍 Surveiller sur Trade 1.0.1 (${nextTarget.tradeLabel})</a>
+      </div>`;
+  } else {
+    // Compare best affordable vs closest major breakpoint above budget
+    const bestNow = affordable[0];
+    const nextBig = breakpointsAbove.find(b => b.cost <= budget * 2.25 && b.impact > bestNow.impact * 1.45);
+    const shouldSave = unownedStarter.length === 0 && nextBig && bestNow.roi < 4.5 && !bestNow.isBreakpoint;
+
+    if (shouldSave) {
+      const missing = Math.ceil((nextBig.cost - budget) * 10) / 10;
+      verdictHtml = `
+        <div class="verdict-box verdict-save">
+          <span class="pill pill-gold">⏳ Conseil malin : Économise encore +${missing} Div</span>
+          <div class="verdict-headline">Avec ${budget} Div, n'achète pas « ${bestNow.name} » — attends « ${nextBig.name} »</div>
+          <div style="font-size:13px;color:var(--text-2);margin-bottom:12px;">
+            Dépenser <strong>~${bestNow.cost} Div</strong> sur un upgrade mineur te retarderait inutilement alors qu'à seulement <strong>+${missing} Div</strong> tu débloques un vrai changement de palier : <em>${nextBig.why}</em>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <a class="btn-trade" href="${nextBig.tradeUrl}" target="_blank" rel="noopener">🎯 Cible à économiser : ${nextBig.tradeLabel} (${nextBig.costLabel})</a>
+            <a class="btn-trade btn-trade-alt" href="${bestNow.tradeUrl}" target="_blank" rel="noopener">Alternative immédiate : ${bestNow.tradeLabel}</a>
+          </div>
+        </div>`;
+    } else {
+      const basketCost = Math.round(basket.reduce((s, x) => s + x.cost, 0) * 10) / 10;
+      const nextAfterBasket = scored
+        .filter(u => !basket.some(b => b.id === u.id))
+        .sort((a, b) => (b.isBreakpoint - a.isBreakpoint) || (b.roi - a.roi))[0];
+
+      verdictHtml = `
+        <div class="verdict-box verdict-buy">
+          <span class="pill pill-green">✅ Acheter maintenant — Panier optimal pour ${budget} Div</span>
+          <div class="verdict-headline">Investis ~${basketCost} Div dans ${basket.length > 1 ? basket.length + " upgrades clés" : basket[0].name} (reste ~${remBudget} Div)</div>
+          <div style="font-size:13px;color:var(--text-2);">Meilleur impact par Divine selon ta priorité actuelle et les pièces déjà cochées :</div>
+          <div class="verdict-basket">
+            ${basket.map((item, idx) => `
+              <div class="basket-item">
+                <div>
+                  <div style="font-weight:700;font-size:14px;">#${idx + 1} ${item.name}</div>
+                  <div style="font-size:12px;color:var(--text-2);margin-top:2px;">${item.why}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <span class="pill pill-gold mono">${item.costLabel}</span>
+                  <a class="btn-trade" href="${item.tradeUrl}" target="_blank" rel="noopener">🔍 Trade : ${item.tradeLabel}</a>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          ${nextAfterBasket ? `
+            <div style="margin-top:12px;font-size:12px;color:var(--text-2);">
+              ➡️ <strong>Prochain palier à économiser ensuite :</strong> ${nextAfterBasket.name} (${nextAfterBasket.costLabel}) — il te restera ~${Math.max(0, Math.ceil((nextAfterBasket.cost - remBudget) * 10) / 10)} Div à farmer.
+            </div>` : ""}
+        </div>`;
+    }
+  }
+
+  document.getElementById("verdictContainer").innerHTML = verdictHtml;
+
+  // Render full Roadmap table
+  const tbody = document.getElementById("upgradeTableBody");
+  tbody.innerHTML = activeUpgrades.map(u => {
+    const owned = !!state.ownedUpgrades[u.id];
+    const impact = getUpgradeScore(u, focus);
+    const roi = impact / Math.max(1, u.cost);
+    const roiLabel = roi >= 8 ? "S+ (Énorme)" : roi >= 4 ? "A (Très bon)" : roi >= 2 ? "B (Solide)" : "C (Luxe)";
+    const roiColor = roi >= 8 ? "var(--green)" : roi >= 4 ? "var(--cyan)" : roi >= 2 ? "var(--gold)" : "var(--text-3)";
+
+    let statusPill = "";
+    if (owned) {
+      statusPill = `<span class="pill pill-green">✓ Possédé</span>`;
+    } else if (u.cost <= budget) {
+      statusPill = `<span class="pill pill-cyan">Achetable</span>`;
+    } else {
+      const diff = Math.ceil((u.cost - budget) * 10) / 10;
+      statusPill = `<span class="pill pill-gold">+${diff} Div</span>`;
+    }
+
+    const phasePill = u.phase === "starter"
+      ? `<span class="pill pill-green">Starter</span>`
+      : u.phase === "mid"
+        ? `<span class="pill pill-cyan">Mid</span>`
+        : `<span class="pill pill-purple">Endgame</span>`;
+
+    return `
+      <tr class="${owned ? "row-owned" : ""}">
+        <td><input type="checkbox" class="up-check" data-id="${u.id}" ${owned ? "checked" : ""} style="width:16px;height:16px;accent-color:var(--green);cursor:pointer;" /></td>
+        <td>
+          <div style="font-weight:700;">${u.name}</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:2px;">${u.why}</div>
+        </td>
+        <td>${phasePill}</td>
+        <td class="mono" style="white-space:nowrap;color:var(--gold);font-weight:700;">${u.costLabel}</td>
+        <td style="font-size:12px;white-space:nowrap;">
+          <span style="color:var(--cyan)">DPS +${u.dps}%</span> •
+          <span style="color:var(--ember)">Clear +${u.clear}%</span> •
+          <span style="color:var(--green)">EHP +${u.ehp}%</span>
+        </td>
+        <td class="mono" style="color:${roiColor};font-weight:700;white-space:nowrap;">${roiLabel}</td>
+        <td>${statusPill}</td>
+        <td><a class="btn-trade" href="${u.tradeUrl}" target="_blank" rel="noopener">🔍 ${u.tradeLabel}</a></td>
+      </tr>`;
+  }).join("");
+
+  tbody.querySelectorAll(".up-check").forEach(cb => {
+    cb.addEventListener("change", () => {
+      state.ownedUpgrades[cb.dataset.id] = cb.checked;
+      saveState();
+      updateHeaderKPIs();
+      renderAdvisor();
+    });
+  });
+}
+
+// =========================================================================
+// GEAR & STAT WEIGHTS RENDERER
+// =========================================================================
+function renderGear() {
+  const tierData = GEAR_TIERS[state.tier];
+  document.getElementById("tierBudgetPill").textContent = tierData.budgetPill;
+  document.getElementById("tierOrderNote").innerHTML = tierData.orderNote;
+
+  const grid = document.getElementById("gearGrid");
+  grid.innerHTML = tierData.slots.map(raw => {
+    const item = raw.dynamicVariant ? { ...raw, ...(state.variant === "oro" ? raw.oro : raw.gt) } : raw;
+    const owned = !!state.ownedGear[item.id];
+    const spentVal = state.spentGear[item.id] !== undefined ? state.spentGear[item.id] : "";
+
+    return `
+      <article class="gear-card ${owned ? "gear-owned" : ""}">
+        <div class="gear-head">
+          <div>
+            <div class="slot-tag">${item.slot}</div>
+            <div class="${item.rarity === "unique" ? "item-name-unique" : "item-name-rare"}">${item.name}</div>
+            <div class="item-base">${item.base}</div>
+          </div>
+          <div style="text-align:right;">
+            <span class="pill pill-gold mono">${item.price}</span>
+            <label style="display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:8px;font-size:12px;color:var(--text-2);cursor:pointer;">
+              <input type="checkbox" class="gear-check" data-id="${item.id}" data-def="${item.defaultCost}" ${owned ? "checked" : ""} style="accent-color:var(--green);width:15px;height:15px;cursor:pointer;" />
+              Acheté
+            </label>
+          </div>
+        </div>
+
+        <div class="weight-list">
+          ${item.weights.map(wt => `
+            <div class="weight-row">
+              <div class="weight-top">
+                <span>${wt.stat}</span>
+                <span class="mono" style="color:${wt.color};font-weight:700;">${wt.w}%</span>
+              </div>
+              <div class="weight-track">
+                <div class="weight-fill" style="width:${wt.w}%;background:${wt.color};"></div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="rune-line"><strong>Sockets / Note :</strong> ${item.sockets}</div>
+
+        <div class="gear-foot">
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            ${item.links.map(l => `
+              <a class="btn-trade ${l.alt ? "btn-trade-alt" : ""}" href="${l.url}" target="_blank" rel="noopener">🔍 ${l.label}</a>
+            `).join("")}
+          </div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-3);">
+            Payé : <input type="number" step="0.1" min="0" class="spent-input mono" data-id="${item.id}" value="${spentVal}" placeholder="${item.defaultCost}" /> D
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+
+  grid.querySelectorAll(".gear-check").forEach(cb => {
+    cb.addEventListener("change", () => {
+      state.ownedGear[cb.dataset.id] = cb.checked;
+      if (cb.checked && (state.spentGear[cb.dataset.id] === undefined || state.spentGear[cb.dataset.id] === "")) {
+        state.spentGear[cb.dataset.id] = Number(cb.dataset.def);
+      }
+      saveState();
+      updateHeaderKPIs();
+      renderGear();
+    });
+  });
+
+  grid.querySelectorAll(".spent-input").forEach(inp => {
+    inp.addEventListener("change", () => {
+      state.spentGear[inp.dataset.id] = inp.value === "" ? "" : Number(inp.value);
+      saveState();
+      updateHeaderKPIs();
+    });
+  });
+}
+
+// =========================================================================
+// GEMS & ROTATION RENDERER
+// =========================================================================
+function renderGems() {
+  const rot = document.getElementById("rotationBox");
+  if (state.variant === "oro") {
+    rot.innerHTML = `
+      <div><strong>1. Mapping (Set I — Oro's + Agnar verrouillée) :</strong> maintiens <strong>Infernal Step</strong> pour téléporter de pack en pack (339k DPS déjà en Starter). Tes Frenzy Charges montent automatiquement à 3.</div>
+      <div><strong>2. Rares tanky / Gros packs (Set II auto) :</strong> clique sur <strong>Eviscerate</strong> — le jeu swap instantanément sur <em>Agnar + Sacred Flame</em> (5,74M DPS) et consume tes 3 Frenzy.</div>
+      <div><strong>3. Bossing :</strong> <strong>Freezing Mark</strong> (mana + gel 50% Cold Pen) → <strong>Rending Dash</strong> (Power Charges via Ailith's Chimes) → <strong>Infernal Cry</strong> → <strong>Eviscerate</strong>.</div>`;
+  } else {
+    rot.innerHTML = `
+      <div><strong>1. Mapping (Set I — 2× Greentusk) :</strong> 1 clic d'<strong>Engage</strong> sur un pack = <strong>3 Frenzy Charges instantanées</strong> (zéro mana grâce à Lifetap).</div>
+      <div><strong>2. Nettoyage instantané (Set II auto) :</strong> clique sur <strong>Eviscerate</strong> — swap auto sur <em>Agnar + Sacred Flame</em> (5,74M DPS), puis recommence.</div>
+      <div><strong>3. Bossing :</strong> <strong>Freezing Mark</strong> → <strong>Rending Dash</strong> (Power Charges) → <strong>Engage</strong> (3 Frenzy) → <strong>Infernal Cry</strong> → <strong>Eviscerate</strong>.</div>`;
+  }
+
+  const grid = document.getElementById("gemGrid");
+  const visible = GEM_GROUPS.filter(g => !(state.variant === "oro" && g.gtOnly) && !(state.variant === "gt" && g.oroOnly));
+  grid.innerHTML = visible.map(g => `
+    <div class="gem-card">
+      <div class="gem-main">
+        <div>
+          <div style="font-weight:800;font-size:15px;">${g.name}</div>
+          <div style="font-size:11px;color:var(--text-3);">${g.level}</div>
+        </div>
+        <span class="set-badge ${g.set}">${g.setText}</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-2);margin-bottom:10px;">${g.note}</div>
+      <div class="gem-list">
+        ${g.gems.map(s => `
+          <div class="gem-row">
+            <span style="display:flex;align-items:center;"><span class="gem-dot dot-${s.c}"></span>${s.n}</span>
+            <span style="font-size:11px;color:var(--text-3);">${s.tag}</span>
+          </div>
+        `).join("")}
+      </div>
+    </div>`).join("");
+}
+
+// =========================================================================
+// HEADER KPI & VARIANT SYNC
+// =========================================================================
+function updateHeaderKPIs() {
+  const activeUpgrades = UPGRADES.filter(u => !(state.variant === "gt" && u.oroOnly));
+  const ownedCount = activeUpgrades.filter(u => state.ownedUpgrades[u.id]).length;
+  document.getElementById("kpiOwnedCount").textContent = `${ownedCount} / ${activeUpgrades.length}`;
+
+  let totalSpent = 0;
+  for (const [k, v] of Object.entries(state.spentGear)) {
+    if (state.ownedGear[k] && typeof v === "number" && !Number.isNaN(v)) totalSpent += v;
+  }
+  totalSpent = Math.round(totalSpent * 10) / 10;
+  document.getElementById("kpiSpentSummary").textContent = `Dépensé suivi : ${totalSpent} Div`;
+  document.getElementById("tierSpentPill").textContent = `Suivi dépensé : ${totalSpent} Div`;
+
+  const isOro = state.variant === "oro";
+  document.getElementById("btnVarOro").className = "variant-btn " + (isOro ? "active-oro" : "");
+  document.getElementById("btnVarGt").className = "variant-btn " + (!isOro ? "active-gt" : "");
+  document.getElementById("heroVariantPill").textContent = isOro
+    ? "Set I : Oro's Sacrifice (Infernal Step)"
+    : "Set I : Double Greentusk (Engage)";
+  document.getElementById("heroVariantPill").className = "pill " + (isOro ? "pill-ember" : "pill-green");
+  document.getElementById("kpiSet1Label").textContent = isOro
+    ? "Infernal Step DPS (Oro's basique)"
+    : "Génération Frenzy (2× Greentusk)";
+  document.getElementById("kpiSet1Val").textContent = isOro ? "339k" : "3 / clic";
+  document.getElementById("kpiSet1Sub").textContent = isOro
+    ? "315k burst • Clear T15 fluide sans Rakiata"
+    : "Engage + Lifetap = 0 mana • Ultra fiable";
+}
+
+// =========================================================================
+// EVENTS & INIT
+// =========================================================================
+function syncTabs() {
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === state.tab));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${state.tab}`));
+}
+function syncTierBtns() {
+  document.querySelectorAll(".tier-btn").forEach(b => b.classList.toggle("active", b.dataset.tier === state.tier));
+}
+function syncFocusBtns() {
+  document.querySelectorAll(".focus-btn").forEach(b => b.classList.toggle("active", b.dataset.focus === state.focus));
+}
+
+document.querySelectorAll(".nav-tab").forEach(btn => {
+  btn.addEventListener("click", () => { state.tab = btn.dataset.tab; saveState(); syncTabs(); });
+});
+
+document.querySelectorAll(".tier-btn").forEach(btn => {
+  btn.addEventListener("click", () => { state.tier = btn.dataset.tier; saveState(); syncTierBtns(); renderGear(); });
+});
+
+document.querySelectorAll(".focus-btn").forEach(btn => {
+  btn.addEventListener("click", () => { state.focus = btn.dataset.focus; saveState(); syncFocusBtns(); renderAdvisor(); });
+});
+
+document.getElementById("btnVarOro").addEventListener("click", () => {
+  state.variant = "oro"; saveState(); updateHeaderKPIs(); renderAdvisor(); renderGear(); renderGems();
+});
+document.getElementById("btnVarGt").addEventListener("click", () => {
+  state.variant = "gt"; saveState(); updateHeaderKPIs(); renderAdvisor(); renderGear(); renderGems();
+});
+
+const divSlider = document.getElementById("divSlider");
+const divInput = document.getElementById("divInput");
+function setDivines(val) {
+  const n = Math.max(0, Math.min(250, Number(val) || 0));
+  state.divines = n;
+  divSlider.value = Math.min(160, n);
+  divInput.value = n;
+  saveState();
+  renderAdvisor();
+}
+divSlider.addEventListener("input", e => setDivines(e.target.value));
+divInput.addEventListener("input", e => setDivines(e.target.value));
+document.querySelectorAll(".preset-btn").forEach(b => {
+  b.addEventListener("click", () => setDivines(Number(b.dataset.div)));
+});
+
+document.getElementById("btnMarkStarterOwned").addEventListener("click", () => {
+  UPGRADES.filter(u => u.phase === "starter").forEach(u => state.ownedUpgrades[u.id] = true);
+  saveState(); updateHeaderKPIs(); renderAdvisor();
+});
+document.getElementById("btnUncheckAllUpgrades").addEventListener("click", () => {
+  state.ownedUpgrades = {};
+  saveState(); updateHeaderKPIs(); renderAdvisor();
+});
+
+document.querySelectorAll(".trans-check").forEach(cb => {
+  cb.checked = !!state.transChecks[cb.dataset.key];
+  cb.addEventListener("change", () => { state.transChecks[cb.dataset.key] = cb.checked; saveState(); });
+});
+
+document.getElementById("btnResetState").addEventListener("click", () => {
+  if (confirm("Réinitialiser toutes les cases cochées et tes montants suivis ?")) {
+    state = structuredClone(defaultState);
+    saveState();
+    location.reload();
+  }
+});
+
+// Boot
+divSlider.value = Math.min(160, state.divines);
+divInput.value = state.divines;
+syncTabs();
+syncTierBtns();
+syncFocusBtns();
+updateHeaderKPIs();
+renderAdvisor();
+renderGear();
+renderGems();
+</script>
+</body>
+</html>
